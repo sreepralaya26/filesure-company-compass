@@ -72,49 +72,49 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-cobalt: var(--cobalt);
-  --color-mint: var(--mint);
-  --color-tangerine: var(--tangerine);
-  --color-amber: var(--amber);
+  --color-ink: var(--ink);
+  --color-bill: var(--bill);
+  --color-gold: var(--gold);
+  --color-bear: var(--bear);
   --color-surface: var(--surface);
-  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-/* One dark, high-contrast theme: midnight blue with cobalt, vivid tangerine and cool mint. */
+/* One dark theme: banknote green-black paper with dollar green, seal gold and market red. */
 :root {
   color-scheme: dark;
   --radius: 0.9rem;
-  --background: oklch(0.12 0.035 268);
-  --foreground: oklch(0.97 0.012 200);
-  --surface: oklch(0.17 0.045 268);
-  --card: oklch(0.17 0.045 268);
-  --card-foreground: oklch(0.97 0.012 200);
+  --background: oklch(0.15 0.03 155);
+  --foreground: oklch(0.95 0.03 100);
+  --surface: oklch(0.2 0.04 155);
+  --card: oklch(0.2 0.04 155);
+  --card-foreground: oklch(0.95 0.03 100);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --cobalt: oklch(0.5 0.27 268);
-  --mint: oklch(0.92 0.13 172);
-  --tangerine: oklch(0.74 0.19 52);
-  --amber: oklch(0.86 0.15 90);
-  --primary: var(--mint);
-  --primary-foreground: oklch(0.16 0.05 268);
-  --secondary: oklch(0.23 0.06 268);
-  --secondary-foreground: oklch(0.97 0.012 200);
-  --muted: oklch(0.21 0.045 268);
-  --muted-foreground: oklch(0.74 0.045 268);
-  --accent: oklch(0.34 0.15 268);
-  --accent-foreground: oklch(0.97 0.012 200);
-  --destructive: var(--tangerine);
-  --destructive-foreground: oklch(0.16 0.05 268);
-  --border: oklch(1 0 0 / 11%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: var(--mint);
-  --chart-1: var(--cobalt);
-  --chart-2: var(--mint);
-  --chart-3: var(--tangerine);
-  --chart-4: var(--amber);
-  --chart-5: oklch(0.74 0.045 268);
+  --ink: oklch(0.55 0.14 152);
+  --bill: oklch(0.84 0.19 150);
+  --gold: oklch(0.82 0.13 88);
+  --bear: oklch(0.7 0.19 25);
+  --primary: var(--bill);
+  --primary-foreground: oklch(0.17 0.04 155);
+  --secondary: oklch(0.25 0.05 155);
+  --secondary-foreground: oklch(0.95 0.03 100);
+  --muted: oklch(0.23 0.04 155);
+  --muted-foreground: oklch(0.77 0.04 140);
+  --accent: oklch(0.33 0.08 152);
+  --accent-foreground: oklch(0.95 0.03 100);
+  --destructive: var(--bear);
+  --destructive-foreground: oklch(0.17 0.04 155);
+  --border: oklch(0.95 0.03 100 / 13%);
+  --input: oklch(0.95 0.03 100 / 18%);
+  --ring: var(--bill);
+  --chart-1: var(--ink);
+  --chart-2: var(--bill);
+  --chart-3: var(--gold);
+  --chart-4: var(--bear);
+  --chart-5: oklch(0.77 0.04 140);
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -124,10 +124,10 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 
-  --gradient-brand: linear-gradient(110deg, var(--mint), var(--tangerine) 55%, var(--cobalt));
-  --shadow-glow-mint: 0 0 0 1px color-mix(in oklab, var(--mint) 40%, transparent),
-    0 18px 50px -12px color-mix(in oklab, var(--mint) 55%, transparent);
-  --shadow-deep: 0 40px 120px -40px color-mix(in oklab, var(--cobalt) 70%, transparent);
+  --gradient-brand: linear-gradient(110deg, var(--bill), var(--gold) 60%, var(--foreground));
+  --shadow-glow-bill: 0 0 0 1px color-mix(in oklab, var(--bill) 40%, transparent),
+    0 18px 50px -12px color-mix(in oklab, var(--bill) 50%, transparent);
+  --shadow-deep: 0 40px 120px -40px color-mix(in oklab, var(--ink) 70%, transparent);
 }
 
 @property --spin {
@@ -174,7 +174,7 @@
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: var(--mint);
+    background: var(--bill);
     color: var(--primary-foreground);
   }
 }
@@ -196,11 +196,11 @@
 @utility shader-ring {
   background: conic-gradient(
     from var(--spin),
-    var(--mint),
-    var(--cobalt),
-    var(--tangerine),
-    var(--amber),
-    var(--mint)
+    var(--bill),
+    var(--ink),
+    var(--gold),
+    var(--foreground),
+    var(--bill)
   );
   animation: spin-angle 6s linear infinite;
 }
@@ -222,12 +222,26 @@
     transition: opacity 0.4s;
     background: radial-gradient(
       420px circle at var(--mx, 50%) var(--my, 50%),
-      color-mix(in oklab, var(--cobalt) 32%, transparent),
+      color-mix(in oklab, var(--ink) 32%, transparent),
       transparent 65%
     );
   }
   &:hover::before {
     opacity: 1;
+  }
+}
+
+/* Engraved double border, like the frame printed on a banknote. */
+@utility note-frame {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    pointer-events: none;
+    border-radius: 1.4rem;
+    border: 1px solid color-mix(in oklab, var(--gold) 38%, transparent);
+    outline: 1px dashed color-mix(in oklab, var(--gold) 22%, transparent);
+    outline-offset: -6px;
   }
 }
 

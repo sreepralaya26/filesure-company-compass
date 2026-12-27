@@ -4,7 +4,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { Magnetic, trackSpotlight } from "@/components/fx/Magnetic";
-import { ShaderBackdrop } from "@/components/fx/ShaderBackdrop";
+import { MarketBackdrop } from "@/components/fx/MarketBackdrop";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { buildDemoCompanies, companiesFromCsv, matchLabel, searchCompanies, toCsv } from "@/lib/companies";
@@ -51,15 +51,15 @@ const TYPES = ["Private Limited", "Public Limited", "LLP"];
 
 const statusTone = (s: string) =>
   s === "Active"
-    ? "bg-mint/12 text-mint"
+    ? "bg-bill/12 text-bill"
     : s === "Strike Off"
-      ? "bg-tangerine/15 text-tangerine"
+      ? "bg-bear/15 text-bear"
       : s === "Under Liquidation"
-        ? "bg-amber/15 text-amber"
+        ? "bg-gold/15 text-gold"
         : "bg-muted text-muted-foreground";
 
 const ghostBtn =
-  "inline-flex h-10 items-center whitespace-nowrap justify-center gap-2 rounded-full border border-border bg-secondary/60 px-4 text-xs font-bold text-foreground transition-colors hover:border-mint/60 hover:text-mint focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
+  "inline-flex h-10 items-center whitespace-nowrap justify-center gap-2 rounded-full border border-border bg-secondary/60 px-4 text-xs font-bold text-foreground transition-colors hover:border-bill/60 hover:text-bill focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 
 function Index() {
   const search = Route.useSearch();
@@ -139,7 +139,7 @@ function Index() {
         {label}
       </label>
       <Select value={value || ALL} onValueChange={(v) => update({ [key]: v === ALL ? "" : v })}>
-        <SelectTrigger id={id} className="glass h-11 rounded-xl px-4 text-sm font-semibold hover:border-cobalt/70 focus:ring-2">
+        <SelectTrigger id={id} className="glass h-11 rounded-xl px-4 text-sm font-semibold hover:border-ink/70 focus:ring-2">
           <SelectValue />
         </SelectTrigger>
         <SelectContent className="glass rounded-xl">
@@ -156,13 +156,13 @@ function Index() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip">
-      <ShaderBackdrop />
+      <MarketBackdrop />
 
       <header className="glass sticky top-0 z-30 flex h-[72px] items-center justify-between border-x-0 border-t-0 px-5 sm:px-10 lg:px-16">
         <div className="flex items-center gap-3">
           <Magnetic strength={0.5}>
-            <span className="shader-ring grid size-10 place-items-center rounded-[13px] p-[2px] shadow-(--shadow-glow-mint)">
-              <span className="grid size-full place-items-center rounded-[11px] bg-background font-display text-lg font-extrabold text-mint">F</span>
+            <span className="shader-ring grid size-10 place-items-center rounded-[13px] p-[2px] shadow-(--shadow-glow-bill)">
+              <span className="grid size-full place-items-center rounded-[11px] bg-background font-display text-lg font-extrabold text-bill">F</span>
             </span>
           </Magnetic>
           <span className="font-display text-xl font-extrabold tracking-tight">
@@ -172,14 +172,14 @@ function Index() {
         </div>
         <div className="flex items-center gap-3 text-sm text-muted-foreground">
           <span className="hidden md:inline">Indian company &amp; LLP directory</span>
-          <span className="hidden items-center gap-1.5 rounded-full border border-mint/30 bg-mint/10 px-3 py-2 text-xs font-bold text-mint sm:inline-flex">
+          <span className="hidden items-center gap-1.5 rounded-full border border-bill/30 bg-bill/10 px-3 py-2 text-xs font-bold text-bill sm:inline-flex">
             <ShieldCheck className="size-3.5" /> Secure search
           </span>
         </div>
       </header>
 
       <main className="mx-auto max-w-[1220px] px-4 pb-20 pt-8 sm:px-6 sm:pt-12">
-        <section className="relative isolate overflow-hidden rounded-[2rem] border border-border bg-background/40 px-6 pb-24 pt-12 shadow-(--shadow-deep) sm:px-12 sm:pt-16 lg:min-h-[520px]">
+        <section className="note-frame relative isolate overflow-hidden rounded-[2rem] border border-border bg-background/40 px-6 pb-24 pt-12 shadow-(--shadow-deep) sm:px-12 sm:pt-16 lg:min-h-[520px]">
           <div aria-hidden className="shader-ring absolute -right-40 -top-40 -z-10 size-[520px] rounded-full opacity-25 blur-3xl" />
           <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full opacity-40 lg:w-[50%] lg:opacity-100">
             <ClientOnly fallback={null}>
@@ -188,11 +188,14 @@ function Index() {
               </Suspense>
             </ClientOnly>
           </div>
+          <span aria-hidden className="absolute right-8 top-7 hidden font-mono text-[11px] font-semibold tracking-[0.3em] text-gold/80 md:block">
+            FS 2026 0600 A
+          </span>
           <div className="relative max-w-3xl">
-            <div className="rise inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.25em] text-mint">
-              <span className="pulse-dot size-1.5 rounded-full bg-mint" /> Company search · India
+            <div className="rise inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.25em] text-bill">
+              <span className="pulse-dot size-1.5 rounded-full bg-bill" /> Company search · India
             </div>
-            <h1 className="rise mt-5 font-display text-[clamp(2.3rem,5.4vw,4.1rem)] font-extrabold leading-[0.95] tracking-[-0.04em] [animation-delay:80ms]">
+            <h1 className="rise mt-5 font-display text-[clamp(2.3rem,5.4vw,4.1rem)] font-extrabold leading-[0.95] tracking-[-0.02em] [animation-delay:80ms]">
               Find the company.
               <br />
               <span className="text-brand">Know the details.</span>
@@ -202,8 +205,8 @@ function Index() {
               exact.
             </p>
             <div className="rise mt-7 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-border bg-secondary/50 px-4 py-2 text-xs font-semibold text-foreground/85 [animation-delay:240ms]">
-              <Sparkles className="size-3.5 text-tangerine" /> Smart name matching <span className="text-mint">·</span> Company identifiers{" "}
-              <span className="text-mint">·</span> Helpful filters
+              <Sparkles className="size-3.5 text-gold" /> Smart name matching <span className="text-bill">·</span> Company identifiers{" "}
+              <span className="text-bill">·</span> Helpful filters
             </div>
           </div>
         </section>
@@ -232,7 +235,7 @@ function Index() {
                   }}
                   placeholder="Try a company name, former name or CIN / LLPIN…"
                   aria-label="Search companies"
-                  className="h-14 w-full rounded-2xl border border-input bg-background/70 pl-12 pr-12 text-base text-foreground outline-hidden transition-shadow placeholder:text-muted-foreground/70 focus:border-mint/70 focus:shadow-(--shadow-glow-mint)"
+                  className="h-14 w-full rounded-2xl border border-input bg-background/70 pl-12 pr-12 text-base text-foreground outline-hidden transition-shadow placeholder:text-muted-foreground/70 focus:border-bill/70 focus:shadow-(--shadow-glow-bill)"
                 />
                 {draft && (
                   <button
@@ -253,7 +256,7 @@ function Index() {
               <Magnetic className="w-full sm:w-auto">
                 <button
                   type="submit"
-                  className="group inline-flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-7 font-display text-sm font-bold text-primary-foreground shadow-(--shadow-glow-mint) transition-[filter] hover:brightness-110 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-foreground"
+                  className="group inline-flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-7 font-display text-sm font-bold text-primary-foreground shadow-(--shadow-glow-bill) transition-[filter] hover:brightness-110 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-foreground"
                 >
                   Search companies <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                 </button>
@@ -276,7 +279,7 @@ function Index() {
               setDraft("");
               void go({});
             }}
-            className="inline-flex h-11 items-center gap-1.5 px-2 text-xs font-bold text-mint hover:underline"
+            className="inline-flex h-11 items-center gap-1.5 px-2 text-xs font-bold text-bill hover:underline"
           >
             <RotateCcw className="size-3.5" /> Reset filters
           </button>
@@ -299,7 +302,7 @@ function Index() {
               >
                 <Upload className="size-3.5" /> Import company CSV
               </button>
-              <button type="button" className={`${ghostBtn} flex-1 border-mint/30 bg-mint/10 text-mint`} onClick={downloadCsv}>
+              <button type="button" className={`${ghostBtn} flex-1 border-bill/30 bg-bill/10 text-bill`} onClick={downloadCsv}>
                 <Download className="size-3.5" /> Download CSV
               </button>
             </div>
@@ -323,10 +326,10 @@ function Index() {
                       <tr
                         key={`${c.cin}-${page}-${q}`}
                         style={{ animationDelay: `${i * 35}ms` }}
-                        className="rise group border-b border-border/60 text-xs text-muted-foreground transition-colors last:border-b-0 hover:bg-cobalt/10"
+                        className="rise group border-b border-border/60 text-xs text-muted-foreground transition-colors last:border-b-0 hover:bg-ink/10"
                       >
                         <td className="px-5 py-4">
-                          <div className="max-w-[330px] text-sm font-bold leading-snug text-foreground transition-colors group-hover:text-mint">
+                          <div className="max-w-[330px] text-sm font-bold leading-snug text-foreground transition-colors group-hover:text-bill">
                             {c.name}
                           </div>
                           {c.oldName && <div className="mt-1 text-[11px] text-muted-foreground">{c.oldName}</div>}
@@ -334,7 +337,7 @@ function Index() {
                         <td className="whitespace-nowrap px-5 py-4 font-mono text-[11px] text-foreground/80">{c.cin}</td>
                         <td className="px-5 py-4">{c.state}</td>
                         <td className="px-5 py-4">
-                          <span className="whitespace-nowrap rounded-lg bg-cobalt/20 px-2.5 py-1.5 text-[10px] font-bold text-foreground">{c.type}</span>
+                          <span className="whitespace-nowrap rounded-lg bg-ink/20 px-2.5 py-1.5 text-[10px] font-bold text-foreground">{c.type}</span>
                         </td>
                         <td className="px-5 py-4">
                           <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[10px] font-extrabold ${statusTone(c.status)}`}>
@@ -343,7 +346,7 @@ function Index() {
                           </span>
                         </td>
                         <td className="px-5 py-4">
-                          <span className="whitespace-nowrap rounded-lg border border-tangerine/30 bg-tangerine/10 px-2.5 py-1.5 text-[10px] font-bold text-tangerine">
+                          <span className="whitespace-nowrap rounded-lg border border-gold/30 bg-gold/10 px-2.5 py-1.5 text-[10px] font-bold text-gold">
                             {matchLabel(c.score, Boolean(q))}
                           </span>
                         </td>
@@ -356,7 +359,7 @@ function Index() {
               <div className="rise relative px-5 py-16 text-center">
                 <div className="shader-ring mx-auto mb-5 grid size-16 place-items-center rounded-3xl p-[2px]">
                   <span className="grid size-full place-items-center rounded-[22px] bg-card">
-                    <Search className="size-6 text-mint" />
+                    <Search className="size-6 text-bill" />
                   </span>
                 </div>
                 <h3 className="font-display text-xl font-bold">{q ? "No matching companies found" : "No companies match these filters"}</h3>
@@ -436,7 +439,7 @@ function Index() {
             aria-label="CSV file"
             className="w-full rounded-xl border border-input bg-background/60 p-3 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-secondary file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-foreground"
           />
-          <p aria-live="polite" className="min-h-4 text-xs text-tangerine">
+          <p aria-live="polite" className="min-h-4 text-xs text-bear">
             {importMessage}
           </p>
           <DialogFooter className="gap-2">
@@ -478,7 +481,7 @@ function PageBtn({
       disabled={disabled}
       onClick={onClick}
       className={`grid h-8 min-w-8 place-items-center rounded-lg border px-2 text-xs font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${
-        current ? "border-mint bg-mint text-primary-foreground" : "border-border bg-secondary/50 text-foreground hover:border-mint/60 hover:text-mint"
+        current ? "border-bill bg-bill text-primary-foreground" : "border-border bg-secondary/50 text-foreground hover:border-bill/60 hover:text-bill"
       }`}
     >
       {children}

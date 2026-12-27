@@ -32,5 +32,5 @@ use the editor.
 ## Project rules
 
 - Search, scoring, filtering and CSV logic lives in `src/lib/companies.ts`, free of React; the page only draws its results. Why: the owner wants the look to change without the behaviour changing.
-- Visual effects (shader background, 3D scene, magnetic and spotlight helpers) live in `src/components/fx/`; the 3D scene loads lazily inside `<ClientOnly>`. Why: three.js cannot run during server rendering.
+- Visual effects (animated background, 3D scene, magnetic and spotlight helpers) live in `src/components/fx/`; the 3D scene loads lazily inside `<ClientOnly>`. Why: three.js cannot run during server rendering.
 - Filters, search text and page number are URL search params on `/`. Why: results stay shareable and survive reloads.
