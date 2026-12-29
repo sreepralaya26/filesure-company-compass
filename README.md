@@ -1,4 +1,201 @@
-# Filesure Company Compass
+# 🏢 FileSure – Company Compass
+
+### 🔍 Intelligent Indian Company & LLP Search Platform
+
+**Making Indian corporate information easier to discover, explore, and understand.**
+
+FileSure – Company Compass is a modern, interactive company search platform designed to simplify the process of finding and exploring Indian company and Limited Liability Partnership (LLP) records.
+
+The platform provides an intuitive search experience where users can discover companies using company names, former names, CIN, or LLPIN. It combines smart search capabilities, advanced filtering, and a clean, responsive interface to make company research faster and more convenient.
+
+🎯 **Project Goal:** To transform complex company information into a simple, accessible, and user-friendly digital experience for banks, investors, businesses, and researchers.
+
+---
+
+## ✨ Key Features
+
+### 1. 🔎 Smart Company Search
+- Search companies using their registered names.
+- Supports former company names and identification numbers.
+- Smart name matching for more flexible searches.
+- Live company-name suggestions while typing.
+- Helps users find relevant records quickly.
+
+### 2. 🏷️ CIN & LLPIN Search
+- Search using Corporate Identification Number (CIN).
+- Search using Limited Liability Partnership Identification Number (LLPIN).
+- Makes company identification more convenient and accurate.
+
+### 3. 🌍 Advanced Filtering
+- Filter companies based on their registered state.
+- Filter by company status.
+- Select different entity types.
+- Narrow down search results based on specific requirements.
+
+### 4. 📊 Company Directory
+- Explore a directory designed around 600 Indian company records.
+- View company information in an organized format.
+- Navigate through records using pagination.
+- Access relevant information through structured result panels.
+
+### 5. 📥 CSV Import & Export
+- Import company records using CSV files.
+- Export available company information for further analysis.
+- Makes handling and organizing company data easier.
+
+### 6. 💡 Interactive User Experience
+- Modern dark-themed interface.
+- Responsive design for different screen sizes.
+- Interactive search suggestions.
+- Friendly messages when no matching company is found.
+- Transparent glass-style company information panels.
+
+### 7. 🎨 Modern Visual Design
+- Premium dark green, gold, and burgundy colour palette.
+- Animated financial-market-inspired background.
+- Interactive 3D financial elements.
+- Smooth transitions and modern visual effects.
+- Elegant typography for a professional experience.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| ⚛️ React 19 | Building interactive user interfaces |
+| 🔷 TypeScript | Type-safe application development |
+| ⚡ Vite 8 | Fast development and build tooling |
+| 🧭 TanStack Start | Application framework |
+| 🛣️ TanStack Router | Application navigation |
+| 🎮 Three.js | 3D visual elements |
+| 🧩 React Three Fiber | Integrating 3D elements with React |
+| 🎨 Drei | 3D development utilities |
+| ✨ Google Fonts | Modern typography |
+
+---
+
+## 🎯 Target Users
+
+FileSure – Company Compass is designed to support:
+
+- 🏦 **Banks and Financial Institutions** – Exploring company information for business research.
+- 📈 **Investors** – Discovering companies for preliminary research.
+- 🏢 **Businesses** – Finding and exploring other registered companies.
+- 🔍 **Researchers and Analysts** – Organizing and examining company records.
+- 💼 **Professionals** – Simplifying company information searches.
+
+---
+
+## 🚀 How It Works
+
+1. **Open the Platform:** Access the FileSure Company Compass interface.
+2. **Enter Search Details:** Search using a company name, former name, CIN, or LLPIN.
+3. **Apply Filters:** Narrow the results using state, company status, and entity type.
+4. **Explore Results:** Browse matching company records through the interactive directory.
+5. **Manage Data:** Import or export company records using CSV functionality.
+
+---
+
+## 💻 Getting Started
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js
+- npm
+- Visual Studio Code (recommended)
+- Git
+
+### Installation
+
+**Step 1: Clone the repository**
+
+```bash
+git clone https://github.com/sreepralaya26/filesure-company-compass.git
+```
+
+**Step 2: Navigate to the project folder**
+
+```bash
+cd filesure-company-compass
+```
+
+**Step 3: Install dependencies**
+
+```bash
+npm install
+```
+
+**Step 4: Start the development server**
+
+```bash
+npm run dev
+```
+
+**Step 5: Open the application**
+
+Open the local URL displayed in your terminal, usually:
+
+```text
+http://localhost:5173
+```
+
+---
+
+## 📂 Project Highlights
+
+- 🔍 Intelligent company discovery.
+- 📋 Organized company information.
+- 🌐 Flexible search and filtering.
+- 📊 Data import and export functionality.
+- 🎨 Interactive and responsive interface.
+- 💡 User-friendly navigation.
+- ⚡ Modern frontend technologies.
+
+---
+
+## 🔮 Future Enhancements
+
+- 🔗 Integration with official MCA company records.
+- 🤖 AI-powered natural-language company search.
+- 📊 Advanced company analytics and visualizations.
+- 📄 Detailed company reports and downloadable summaries.
+- 🔐 User authentication and personalized search history.
+- ☁️ Backend integration with a centralized company database.
+
+---
+
+## ⚠️ Data & Project Information
+
+This repository demonstrates the FileSure Company Compass search interface and its interactive functionality.
+
+The current implementation includes sample/demo company records. CSV import functionality can be used to load additional records.
+
+The sample records should not be treated as verified official MCA company information. Integration with an official data source would be required for authoritative company verification.
+
+---
+
+## 👩‍💻 Developed By
+
+**Sree Pralaya**
+
+🎓 Final-Year Computer Science Engineering Student
+
+💡 Interested in Artificial Intelligence, Software Development, Data Analytics, and Building Practical Technology Solutions.
+
+🔗 **GitHub:** [@sreepralaya26](https://github.com/sreepralaya26)
+
+---
+
+## ⭐ Support
+
+If you find this project interesting, consider giving the repository a ⭐ star on GitHub!
+
+**FileSure – Company Compass**
+
+*Discover. Explore. Understand. Simplify.* 🚀# Filesure Company Compass
 
 <!DOCTYPE html>
 <html lang="en">
