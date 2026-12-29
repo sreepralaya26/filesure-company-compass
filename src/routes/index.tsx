@@ -299,7 +299,7 @@ function Index() {
                     id="search-suggestions"
                     role="listbox"
                     aria-label="Matching companies"
-                    className="glass absolute inset-x-0 top-[calc(100%+0.5rem)] z-40 overflow-hidden rounded-2xl border border-bill/30 bg-card/95 shadow-(--shadow-deep)"
+                    className="absolute inset-x-0 top-[calc(100%+0.5rem)] z-40 overflow-hidden rounded-2xl border border-bill/30 bg-card shadow-(--shadow-deep)"
                   >
                     {suggestions.length ? (
                       suggestions.map((c, i) => (
