@@ -1,6 +1,6 @@
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Download, RotateCcw, Search, ShieldCheck, Sparkles, Upload, X } from "lucide-react";
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { Magnetic, trackSpotlight } from "@/components/fx/Magnetic";
@@ -45,6 +45,7 @@ export const Route = createFileRoute("/")({
 
 const DEMO = buildDemoCompanies();
 const PAGE_SIZE = 10;
+const SUGGEST_COUNT = 6;
 const ALL = "all";
 const STATUSES = ["Active", "Strike Off", "Under Liquidation", "Dormant"];
 const TYPES = ["Private Limited", "Public Limited", "LLP"];
@@ -71,6 +72,9 @@ function Index() {
   const [importMessage, setImportMessage] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const [suggestOpen, setSuggestOpen] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(-1);
+  const typed = useDeferredValue(draft.trim());
 
   useEffect(() => setDraft(q), [q]);
 
@@ -95,6 +99,22 @@ function Index() {
     () => searchCompanies(companies, { q, state: search.state ?? "", status: search.status ?? "", type: search.type ?? "" }),
     [companies, q, search.state, search.status, search.type],
   );
+
+  // Live suggestions while typing: the same matching and filters as the results, top few only.
+  const suggestions = useMemo(
+    () =>
+      typed
+        ? searchCompanies(companies, { q: typed, state: search.state ?? "", status: search.status ?? "", type: search.type ?? "" }).slice(0, SUGGEST_COUNT)
+        : [],
+    [companies, typed, search.state, search.status, search.type],
+  );
+  const showSuggest = suggestOpen && typed.length > 0;
+  const pickSuggestion = (name: string) => {
+    setDraft(name);
+    setSuggestOpen(false);
+    setActiveIdx(-1);
+    update({ q: name });
+  };
 
   const total = filtered.length;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -219,6 +239,9 @@ function Index() {
               className="flex flex-col gap-3 sm:flex-row"
               onSubmit={(e) => {
                 e.preventDefault();
+                const picked = showSuggest ? suggestions[activeIdx] : undefined;
+                if (picked) return pickSuggestion(picked.name);
+                setSuggestOpen(false);
                 update({ q: draft });
               }}
             >
@@ -231,8 +254,27 @@ function Index() {
                   value={draft}
                   onChange={(e) => {
                     setDraft(e.target.value);
+                    setSuggestOpen(true);
+                    setActiveIdx(-1);
                     if (!e.target.value.trim() && q) update({ q: "" });
                   }}
+                  onFocus={() => setSuggestOpen(true)}
+                  onBlur={() => setSuggestOpen(false)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") setSuggestOpen(false);
+                    else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                      if (!suggestions.length) return;
+                      e.preventDefault();
+                      setSuggestOpen(true);
+                      const step = e.key === "ArrowDown" ? 1 : -1;
+                      setActiveIdx((i) => (i + step + suggestions.length + (i < 0 && step < 0 ? 1 : 0)) % suggestions.length);
+                    }
+                  }}
+                  role="combobox"
+                  aria-expanded={showSuggest}
+                  aria-controls="search-suggestions"
+                  aria-autocomplete="list"
+                  aria-activedescendant={showSuggest && activeIdx >= 0 ? `suggestion-${activeIdx}` : undefined}
                   placeholder="Try a company name, former name or CIN / LLPIN…"
                   aria-label="Search companies"
                   className="h-14 w-full rounded-2xl border border-input bg-background/70 pl-12 pr-12 text-base text-foreground outline-hidden transition-shadow placeholder:text-muted-foreground/70 focus:border-bill/70 focus:shadow-(--shadow-glow-bill)"
@@ -251,6 +293,43 @@ function Index() {
                   >
                     <X className="size-4" />
                   </button>
+                )}
+                {showSuggest && (
+                  <div
+                    id="search-suggestions"
+                    role="listbox"
+                    aria-label="Matching companies"
+                    className="glass absolute inset-x-0 top-[calc(100%+0.5rem)] z-40 overflow-hidden rounded-2xl border border-bill/30 bg-card/95 shadow-(--shadow-deep)"
+                  >
+                    {suggestions.length ? (
+                      suggestions.map((c, i) => (
+                        <div
+                          key={c.cin + c.name}
+                          id={`suggestion-${i}`}
+                          role="option"
+                          aria-selected={i === activeIdx}
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            pickSuggestion(c.name);
+                          }}
+                          onMouseEnter={() => setActiveIdx(i)}
+                          className={`grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border/60 px-4 py-3 last:border-b-0 ${
+                            i === activeIdx ? "bg-bill/12" : ""
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <div className="truncate text-sm font-bold text-foreground">{c.name}</div>
+                            <div className="truncate font-mono text-[11px] text-muted-foreground">
+                              {c.cin} · {c.state}
+                            </div>
+                          </div>
+                          <span className="shrink-0 rounded-md bg-gold/15 px-2 py-1 text-[10px] font-bold text-gold">{matchLabel(c.score, true)}</span>
+                        </div>
+                      ))
+                    ) : (
+                      <div className="px-4 py-3 text-sm text-muted-foreground">No matching companies — check the spelling or try fewer words.</div>
+                    )}
+                  </div>
                 )}
               </div>
               <Magnetic className="w-full sm:w-auto">
